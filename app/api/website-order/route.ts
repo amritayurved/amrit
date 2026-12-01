@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const CRM_INTAKE = "https://amrit-ayurveda-crm-new.amritayurveda.chatgpt.site/api/website-order";
+const CRM_INTAKE = "https://crm.amritayurveda.shop/api/website-order";
 
 function normalizeIndianPhone(value: unknown) {
   let digits = String(value ?? "").replace(/\D/g, "");

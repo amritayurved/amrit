@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-const endpoint = "https://amrit-ayurveda-crm-new.amritayurveda.chatgpt.site/api/checkout-draft";
+const endpoint = "https://crm.amritayurveda.shop/api/checkout-draft";
 export async function POST(request: Request) {
   if (request.headers.get("origin") && request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ok:false},{status:403});
   if (!request.headers.get("content-type")?.includes("application/json")) return NextResponse.json({ok:false},{status:415});
