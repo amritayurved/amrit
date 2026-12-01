@@ -1,5 +1,5 @@
 export const dynamic = "force-dynamic";
-const endpoint = "https://amrit-ayurveda-crm-new.amritayurveda.chatgpt.site/api/enquiry";
+const endpoint = "https://crm.amritayurveda.shop/api/enquiry";
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
