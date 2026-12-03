@@ -524,10 +524,12 @@ export default function Home() {
                   <div className="successTick">✓</div>
                 </div>
                 <p className="successEyebrow">AMRIT AYURVEDA</p>
-                <h3>{duplicateOrder ? "Order already received" : "Order successfully saved"}</h3>
-                <p className="successLead">{duplicateOrder ? "इस मोबाइल नंबर से पिछले 24 घंटे में ऑर्डर पहले से मौजूद है। नया duplicate order नहीं बनाया गया।" : "धन्यवाद! आपका ऑर्डर हमें मिल गया है।"}</p>
+                <h3>{duplicateOrder ? "ऑर्डर पहले से प्राप्त है" : "ऑर्डर प्राप्त हुआ! 🎉"}</h3>
+                <p className="successLead">{duplicateOrder ? "इस मोबाइल नंबर से ऑर्डर पहले से मौजूद है। नया ऑर्डर नहीं बनाया गया।" : `धन्यवाद ${customer.name.trim()} जी 🙏 आपका ऑर्डर हमें मिल गया है।`}</p>
+                {!duplicateOrder && <p className="successLead"><strong>{pack} पैक — ₹{money(payable)}</strong></p>}
+                <p className="successLead">ऑर्डर आईडी: <strong>{orderSuccess}</strong></p>
 
-                <div className="successJourney" aria-label="Order confirmation details">
+                {!duplicateOrder && <div className="successJourney" aria-label="Order confirmation details">
                   <div className="successStep">
                     <span>1</span>
                     <div><b>नाम और मोबाइल</b><small>{customer.name.trim()} • {normalizeIndianMobile(customer.mobile)}</small></div>
@@ -540,12 +542,12 @@ export default function Home() {
                     <span>3</span>
                     <div><b>{paymentMethod === "cod" ? "COD Amount" : "Online payment"}</b><small>{paymentMethod === "cod" ? `₹${money(payable)} — parcel receive करते समय payment करें।` : `₹${money(payable)} — अभी Payment Pending है। भुगतान की पुष्टि के बाद ही Paid माना जाएगा।`}</small></div>
                   </div>
-                </div>
+                </div>}
 
                 {paymentMethod === "cod" ? (
                   <>
                     <div className="successCodPill">✓ Cash on Delivery Order received</div>
-                    <p className="successLead">आपका ऑर्डर सेव हो गया है। हमारी टीम आपसे संपर्क करेगी।</p>
+                    <p className="successLead">📞 हमारी टीम ऑर्डर की पुष्टि के लिए आपके दिए हुए मोबाइल नंबर पर संपर्क करेगी। कृपया अपना फोन उपलब्ध रखें।</p>
                   </>
                 ) : (
                   <div className="upiEasyPay"><p><b>अगला स्टेप: ₹{money(payable)} का UPI पेमेंट</b></p><p>UPI ऐप खोलें और भुगतान करें। अगर ऐप नहीं खुलता तो नीचे UPI ID कॉपी करके PhonePe / Google Pay / Paytm में भुगतान कर सकते हैं।</p><button className="primaryButton full successPay" type="button" onClick={openUpiPayment}>UPI ऐप में ₹{money(payable)} पेमेंट करें</button><button className="upiCopyButton" type="button" onClick={() => { void navigator.clipboard?.writeText(upiId); }}>UPI ID कॉपी करें: {upiId}</button><p className="upiPendingNote">ऑर्डर सेव है, लेकिन पेमेंट अभी Pending है। UPI में पेमेंट पूरा होने पर ही भुगतान माना जाएगा।</p></div>
@@ -556,8 +558,7 @@ export default function Home() {
                   <div><small>किसी मदद के लिए कॉल करें</small><strong>8290695226</strong></div>
                 </a>
 
-                <p className="successLead">ऑर्डर नंबर: <strong>{orderSuccess}</strong></p>
-                <button className="secondaryButton full successClose" onClick={() => setOrderOpen(false)}>DONE</button>
+                <button className="secondaryButton full successClose" onClick={() => setOrderOpen(false)}>ठीक है ✓</button>
                 <small className="successFoot">AMRIT AYURVEDA • सुरक्षित पैकिंग • Customer Support</small>
               </div>
             ) : (
