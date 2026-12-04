@@ -74,6 +74,7 @@ export default function Home() {
   const [offerShown, setOfferShown] = useState(false);
   const pack = 1 as const;
   const [orderOpen, setOrderOpen] = useState(false);
+  const viewContentSent = useRef(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("cod");
   const [customer, setCustomer] = useState<CustomerDetails>({
     name: "",
@@ -157,12 +158,11 @@ export default function Home() {
   useEffect(() => {
     const section = document.getElementById("product");
     if (!section) return;
-    let sent = false;
     let visible = false;
     const sendView = () => {
       const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
-      if (sent || !visible || typeof fbq !== "function") return;
-      sent = true;
+      if (viewContentSent.current || !visible || typeof fbq !== "function") return;
+      viewContentSent.current = true;
       trackPixel("ViewContent", {
         content_name: packCatalog[1].title,
         content_ids: [packCatalog[1].id],
@@ -225,7 +225,10 @@ export default function Home() {
       value: catalog.price,
       currency: "INR",
     };
-    trackPixel("ViewContent", eventData);
+    if (!viewContentSent.current && typeof (window as Window & { fbq?: (...args: unknown[]) => void }).fbq === "function") {
+      viewContentSent.current = true;
+      trackPixel("ViewContent", eventData);
+    }
     trackPixel("AddToCart", eventData);
     trackPixel("InitiateCheckout", eventData);
   }
